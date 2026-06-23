@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elodie ADU - Portfolio Assistante Marketing Digital</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#FF2A75', // Rose Flashy
+                        brandLight: '#FFE4EE',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Styles personnalisés pour la sélection et les animations */
+        ::selection {
+            background-color: #FF2A75;
+            color: white;
+        }
+        .chat-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Cacher la barre de défilement du chat mais garder le scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-[#FDF8F9] font-sans text-gray-900">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md z-50 border-b border-brand/10">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-black tracking-tighter text-black">
+                ELODIE<span class="text-brand">.</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-bold tracking-widest text-gray-500">
+                <a href="#about" class="hover:text-black transition-colors">PROFIL</a>
+                <a href="#skills" class="hover:text-black transition-colors">COMPÉTENCES</a>
+                <a href="#projects" class="hover:text-black transition-colors">PROJETS</a>
+                <a href="#experience" class="hover:text-black transition-colors">EXPÉRIENCE</a>
+                <a href="#contact" class="hover:text-black transition-colors">CONTACT</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-32 pb-20 px-4 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <!-- Image Block -->
+            <div class="w-full md:w-1/2 relative flex justify-center mt-8 md:mt-0">
+                <div class="absolute top-0 -left-2 w-64 h-80 bg-black rounded-[40px] rounded-br-none z-0 rotate-3"></div>
+                <div class="absolute -bottom-4 right-8 w-64 h-80 bg-brand rounded-[40px] rounded-tl-none z-0 -rotate-3"></div>
+                
+                <div class="relative z-10 p-2 bg-white rounded-[40px] rounded-bl-none shadow-2xl">
+                    <img 
+                        src="./Elopdp.jpeg" 
+                        alt="Portrait Elodie" 
+                        class="w-64 h-80 object-cover rounded-[32px] rounded-bl-none grayscale-[10%] hover:grayscale-0 transition-all duration-500"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531123897727-8f129e1bf98c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';"
+                    />
+                </div>
+            </div>
+            
+            <!-- Text Block -->
+            <div class="w-full md:w-1/2 space-y-6 text-center md:text-left">
+                <div class="inline-block px-4 py-1 bg-black text-white text-xs font-bold tracking-widest rounded-full mb-2">
+                    DISPONIBLE SEPT 2026
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black tracking-tighter leading-tight">
+                    ELODIE <br/>
+                    <span class="text-brand">ADU</span>
+                </h1>
+                <h2 class="text-2xl font-light text-gray-500 uppercase tracking-widest flex items-center justify-center md:justify-start gap-2">
+                    <i data-lucide="sparkles" class="text-black"></i>
+                    Assistante Marketing Digital
+                </h2>
+                <p class="text-lg text-gray-600 max-w-md mx-auto md:mx-0 leading-relaxed">
+                    À la recherche d'une alternance stimulante avec un rythme de <span class="font-bold text-black">1j école / 4j entreprise</span>. Passionnée par le web, le design et l'analyse.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4 justify-center md:justify-start">
+                    <a href="#projects" class="px-8 py-4 bg-black text-white font-bold rounded-full hover:bg-brand transition-colors shadow-lg flex items-center justify-center gap-2">
+                        Voir mon portfolio
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-white text-black border-2 border-black font-bold rounded-full hover:bg-gray-50 transition-colors flex items-center justify-center gap-2">
+                        Me contacter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-brand rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-20 rounded-full mix-blend-overlay filter blur-2xl transform translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-black opacity-30 rounded-full filter blur-2xl transform -translate-x-1/2 translate-y-1/2"></div>
+                
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-10 relative z-10 uppercase tracking-tighter">
+                    Skills & <br/>Expertise
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                    <!-- Box 1 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl transform hover:-translate-y-2 transition-transform">
+                        <div class="w-12 h-12 bg-brandLight rounded-full flex items-center justify-center mb-4 text-brand">
+                            <i data-lucide="palette"></i>
+                        </div>
+                        <h3 class="font-black text-xl mb-4">Design & UX</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-bold px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Wireframing</span>
+                            <span class="text-xs font-bold px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Maquettes web & mobile</span>
+                            <span class="text-xs font-bold px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Prototypage</span>
+                            <span class="text-xs font-bold px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Responsive design</span>
+                        </div>
+                    </div>
+
+                    <!-- Box 2 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl transform hover:-translate-y-2 transition-transform border-4 border-black">
+                        <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mb-4 text-black">
+                            <i data-lucide="star"></i>
+                        </div>
+                        <h3 class="font-black text-xl mb-4">Marketing & SEO</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-bold px-3 py-1 bg-gray-100 text-gray-700 rounded-full">SEO</span>
+                            <span class="text-xs font-bold px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Analyse performances</span>
+                            <span class="text-xs font-bold px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Benchmark</span>
+                            <span class="text-xs font-bold px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Réseaux sociaux</span>
+                        </div>
+                    </div>
+
+                    <!-- Box 3 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl transform hover:-translate-y-2 transition-transform border-4 border-brand">
+                        <h3 class="font-black text-xl mb-4">Logiciels Maîtrisés</h3>
+                        <div class="space-y-3" id="software-skills">
+                            <!-- Injected via JS or hardcoded -->
+                            <div class="flex items-center justify-between"><span class="font-bold text-gray-600">Figma</span><div class="flex space-x-1 text-brand"><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 text-gray-200"></i></div></div>
+                            <div class="flex items-center justify-between"><span class="font-bold text-gray-600">WordPress</span><div class="flex space-x-1 text-brand"><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 text-gray-200"></i></div></div>
+                            <div class="flex items-center justify-between"><span class="font-bold text-gray-600">Antigravity</span><div class="flex space-x-1 text-brand"><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 text-gray-200"></i><i data-lucide="heart" class="w-4 h-4 text-gray-200"></i></div></div>
+                            <div class="flex items-center justify-between"><span class="font-bold text-gray-600">Google Ads</span><div class="flex space-x-1 text-brand"><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 text-gray-200"></i><i data-lucide="heart" class="w-4 h-4 text-gray-200"></i></div></div>
+                            <div class="flex items-center justify-between"><span class="font-bold text-gray-600">Canva</span><div class="flex space-x-1 text-brand"><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 fill-current"></i><i data-lucide="heart" class="w-4 h-4 text-gray-200"></i></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-[#FDF8F9]">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter text-black mb-4">My Work</h2>
+                <div class="w-24 h-2 bg-brand mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-500 max-w-xl mx-auto">
+                    Découvrez un aperçu de mes réalisations sur Figma et de mes développements via WordPress.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <a href="#" class="group block bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-2 border-transparent hover:border-black">
+                    <div class="relative h-64 overflow-hidden bg-gray-100 p-4">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+                        <img src="./Figmaelo.jpeg" alt="Design Interface Mobile" class="w-full h-full object-cover rounded-xl shadow-sm group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1618761714954-0b8cd0026356?w=800'"/>
+                        <div class="absolute bottom-4 right-4 z-20 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand shadow-lg"><i data-lucide="external-link" class="w-5 h-5"></i></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">
+                            <span class="text-black"><i data-lucide="pen-tool" class="w-4 h-4"></i></span>UI/UX Design • Figma
+                        </div>
+                        <h3 class="font-black text-xl text-gray-900 group-hover:text-brand transition-colors">Design Interface Mobile</h3>
+                    </div>
+                </a>
+
+                <!-- Project 2 -->
+                <a href="#" class="group block bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-2 border-transparent hover:border-black">
+                    <div class="relative h-64 overflow-hidden bg-gray-100 p-4">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+                        <img src="./caramelo.jpeg" alt="Projet Caramelo" class="w-full h-full object-cover rounded-xl shadow-sm group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1558655146-d09347e92766?w=800'"/>
+                        <div class="absolute bottom-4 right-4 z-20 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand shadow-lg"><i data-lucide="external-link" class="w-5 h-5"></i></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">
+                            <span class="text-black"><i data-lucide="palette" class="w-4 h-4"></i></span>Direction Artistique
+                        </div>
+                        <h3 class="font-black text-xl text-gray-900 group-hover:text-brand transition-colors">Projet Caramelo</h3>
+                    </div>
+                </a>
+
+                <!-- Project 3 -->
+                <a href="#" class="group block bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-2 border-transparent hover:border-black">
+                    <div class="relative h-64 overflow-hidden bg-gray-100 p-4">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+                        <img src="./Wordpresselo.jpeg" alt="Développement Web" class="w-full h-full object-cover rounded-xl shadow-sm group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800'"/>
+                        <div class="absolute bottom-4 right-4 z-20 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand shadow-lg"><i data-lucide="external-link" class="w-5 h-5"></i></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">
+                            <span class="text-black"><i data-lucide="globe" class="w-4 h-4"></i></span>Création • WordPress
+                        </div>
+                        <h3 class="font-black text-xl text-gray-900 group-hover:text-brand transition-colors">Développement Web</h3>
+                    </div>
+                </a>
+
+                <!-- Project 4 -->
+                <a href="#" class="group block bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-2 border-transparent hover:border-black">
+                    <div class="relative h-64 overflow-hidden bg-gray-100 p-4">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+                        <img src="./Figmaelo2.jpeg" alt="Maquette Site Vitrine" class="w-full h-full object-cover rounded-xl shadow-sm group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800'"/>
+                        <div class="absolute bottom-4 right-4 z-20 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand shadow-lg"><i data-lucide="external-link" class="w-5 h-5"></i></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">
+                            <span class="text-black"><i data-lucide="pen-tool" class="w-4 h-4"></i></span>Web Design • Figma
+                        </div>
+                        <h3 class="font-black text-xl text-gray-900 group-hover:text-brand transition-colors">Maquette Site Vitrine</h3>
+                    </div>
+                </a>
+
+                <!-- Project 5 -->
+                <a href="#" class="group block bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-2 border-transparent hover:border-black">
+                    <div class="relative h-64 overflow-hidden bg-gray-100 p-4">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+                        <img src="./Figmaelo3.jpeg" alt="Prototypage Avancé" class="w-full h-full object-cover rounded-xl shadow-sm group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800'"/>
+                        <div class="absolute bottom-4 right-4 z-20 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand shadow-lg"><i data-lucide="external-link" class="w-5 h-5"></i></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">
+                            <span class="text-black"><i data-lucide="pen-tool" class="w-4 h-4"></i></span>UX Design • Figma
+                        </div>
+                        <h3 class="font-black text-xl text-gray-900 group-hover:text-brand transition-colors">Prototypage Avancé</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Formations Section -->
+    <section id="experience" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter text-black mb-4">Parcours Pro</h2>
+                <div class="w-24 h-2 bg-black mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Expériences -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-black mb-6 flex items-center gap-2"><i data-lucide="briefcase" class="text-brand"></i> Expériences</h3>
+                    
+                    <div class="bg-[#FDF8F9] p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-brand transition-all group">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="font-black text-lg group-hover:text-brand transition-colors">Chargée Web & Marketing Digital</h4>
+                                <p class="text-sm font-bold text-gray-500 tracking-wider">RENTAL AUTO</p>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-brandLight text-black">2025/2026</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="text-black w-4 h-4 mt-0.5 flex-shrink-0"></i>Création et optimisation de pages web via WordPress</li>
+                            <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="text-black w-4 h-4 mt-0.5 flex-shrink-0"></i>Conception de wireframes et maquettes UX/UI sur Figma</li>
+                            <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="text-black w-4 h-4 mt-0.5 flex-shrink-0"></i>Développement d'une plateforme interne</li>
+                            <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="text-black w-4 h-4 mt-0.5 flex-shrink-0"></i>Campagnes Google Ads & analyse des performances</li>
+                            <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="text-black w-4 h-4 mt-0.5 flex-shrink-0"></i>Création de supports visuels</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-[#FDF8F9] p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-brand transition-all group">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="font-black text-lg group-hover:text-brand transition-colors">Conseillère de vente</h4>
+                                <p class="text-sm font-bold text-gray-500 tracking-wider">SFR DISTRIBUTION</p>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-gray-200 text-black">2024/2025</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="text-black w-4 h-4 mt-0.5 flex-shrink-0"></i>Analyse des besoins clients et solutions personnalisées</li>
+                            <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="text-black w-4 h-4 mt-0.5 flex-shrink-0"></i>Accompagnement dans le parcours client</li>
+                            <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="text-black w-4 h-4 mt-0.5 flex-shrink-0"></i>Fidélisation et satisfaction client</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-[#FDF8F9] p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-brand transition-all group">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="font-black text-lg group-hover:text-brand transition-colors">Assistante Marketing Digital</h4>
+                                <p class="text-sm font-bold text-gray-500 tracking-wider">DC TECHNOLOGY</p>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-brandLight text-black">2022/2024</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="text-black w-4 h-4 mt-0.5 flex-shrink-0"></i>Rédaction de contenus optimisés SEO</li>
+                            <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="text-black w-4 h-4 mt-0.5 flex-shrink-0"></i>Création de site internet via WordPress</li>
+                            <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="text-black w-4 h-4 mt-0.5 flex-shrink-0"></i>Gestion et qualification de leads via CRM</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Formations & Soft Skills -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-black mb-6 flex items-center gap-2"><i data-lucide="graduation-cap" class="text-black"></i> Formations</h3>
+                    
+                    <div class="bg-[#FDF8F9] p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-black flex items-center justify-center flex-shrink-0">
+                            <span class="font-black text-black text-xs text-center">2025</span>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-md leading-tight">Bachelor Marketing Digital Audiovisuel</h4>
+                            <p class="text-sm text-gray-500 font-medium mt-1">ECITV</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#FDF8F9] p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-black flex items-center justify-center flex-shrink-0">
+                            <span class="font-black text-black text-xs text-center">2022</span>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-md leading-tight">BTS NDRC</h4>
+                            <p class="text-sm text-gray-500 font-medium mt-1">Euridis Business School</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#FDF8F9] p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-black flex items-center justify-center flex-shrink-0">
+                            <span class="font-black text-black text-xs text-center">2019</span>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-md leading-tight">Baccalauréat Général</h4>
+                            <p class="text-sm text-gray-500 font-medium mt-1">Lycée Maurice Utrillo</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-black p-8 rounded-2xl relative overflow-hidden shadow-2xl">
+                        <h3 class="font-black text-xl mb-4 text-white">Soft Skills & Intérêts</h3>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-white/10 text-white text-sm font-bold rounded-md backdrop-blur-sm border border-white/20">Sens du détail</span>
+                            <span class="px-3 py-1 bg-white/10 text-white text-sm font-bold rounded-md backdrop-blur-sm border border-white/20">Esprit d'analyse</span>
+                            <span class="px-3 py-1 bg-white/10 text-white text-sm font-bold rounded-md backdrop-blur-sm border border-white/20">Créativité</span>
+                            <span class="px-3 py-1 bg-white/10 text-white text-sm font-bold rounded-md backdrop-blur-sm border border-white/20">Curiosité digitale</span>
+                        </div>
+                        <p class="text-sm font-medium text-gray-300 border-t border-white/20 pt-4">
+                            Photographie • Cinéma • Mode • Voyages
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-black text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand opacity-20 rounded-full filter blur-[100px] transform translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-white opacity-10 rounded-full filter blur-[100px] transform -translate-x-1/2 translate-y-1/2"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-8 leading-none">
+                Let's work <br/>
+                <span class="text-brand">Together</span>
+            </h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto font-light">
+                Disponible dès septembre 2026 pour relever de nouveaux défis en tant qu'Assistante Marketing Digital.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="mailto:elodieadu.t@gmail.com" class="flex items-center justify-center gap-3 px-8 py-4 bg-brand text-white rounded-full font-bold hover:bg-white hover:text-black transition-all transform hover:scale-105 shadow-lg shadow-brand/30">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                    elodieadu.t@gmail.com
+                </a>
+                <a href="tel:0751572141" class="flex items-center justify-center gap-3 px-8 py-4 bg-transparent border-2 border-white text-white rounded-full font-bold hover:bg-white hover:text-black transition-all">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    07.51.57.21.41
+                </a>
+            </div>
+
+            <div class="mt-16 flex items-center justify-center gap-2 text-gray-400 text-sm">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                Paris, Île-de-France • Permis B
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Assistant IA -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <!-- Chat Window -->
+        <div id="chat-window" class="hidden bg-white w-[350px] shadow-2xl rounded-2xl mb-4 border border-gray-200 flex-col overflow-hidden chat-slide-in">
+            <!-- Header -->
+            <div class="bg-black text-white p-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="bot" class="text-brand w-5 h-5"></i>
+                    <div>
+                        <h3 class="font-bold text-sm">Agent IA d'Elodie</h3>
+                        <p class="text-[10px] text-gray-400">Posez vos questions sur son CV</p>
+                    </div>
+                </div>
+                <button id="close-chat" class="text-gray-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <!-- Messages Container -->
+            <div id="chat-messages" class="p-4 overflow-y-auto bg-[#FDF8F9] space-y-4 h-[300px] no-scrollbar">
+                <!-- Message initial -->
+                <div class="flex justify-start">
+                    <div class="flex gap-2 max-w-[85%] flex-row">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-black text-white">
+                            <i data-lucide="bot" class="w-4 h-4"></i>
+                        </div>
+                        <div class="p-3 rounded-2xl text-sm bg-white border border-gray-100 text-gray-800 shadow-sm rounded-tl-none">
+                            <p>Bonjour ! Je suis l'assistant IA d'Elodie. 🌟</p>
+                            <p class="mt-1">Je connais parfaitement son CV, ses projets et ses compétences.</p>
+                            <p class="mt-1">Avez-vous des questions sur son profil pour son alternance ?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loader (Hidden by default) -->
+            <div id="chat-typing" class="hidden px-4 pb-2 bg-[#FDF8F9] flex justify-start">
+                <div class="flex gap-2 max-w-[85%]">
+                    <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="bot" class="w-4 h-4"></i>
+                    </div>
+                    <div class="p-4 bg-white border border-gray-100 shadow-sm rounded-2xl rounded-tl-none flex items-center gap-2">
+                        <i data-lucide="loader-2" class="w-4 h-4 text-brand animate-spin"></i>
+                        <span class="text-xs text-gray-500 font-medium">L'IA réfléchit...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Form -->
+            <form id="chat-form" class="p-3 bg-white border-t border-gray-100 flex gap-2">
+                <input 
+                    type="text" 
+                    id="chat-input"
+                    placeholder="Ex: Utilise-t-elle Figma ?" 
+                    class="flex-1 bg-gray-50 border border-gray-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all"
+                    autocomplete="off"
+                />
+                <button 
+                    type="submit" 
+                    id="chat-submit"
+                    class="w-10 h-10 bg-brand text-white rounded-full flex items-center justify-center hover:bg-black transition-colors"
+                >
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Toggle Button -->
+        <button 
+            id="chat-toggle"
+            class="w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-110 bg-brand text-white"
+        >
+            <i data-lucide="message-circle" class="w-6 h-6" id="toggle-icon"></i>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-600 py-6 text-center text-xs font-bold uppercase tracking-widest border-t border-gray-900">
+        © <span id="current-year"></span> Elodie ADU - Portfolio. Tous droits réservés.
+    </footer>
+
+    <!-- Javascript -->
+    <script>
+        // 1. Initialiser les icônes Lucide
+        lucide.createIcons();
+
+        // 2. Année dynamique dans le footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 3. Logique du Chatbot IA (Vanilla JS)
+        const chatToggleBtn = document.getElementById('chat-toggle');
+        const closeChatBtn = document.getElementById('close-chat');
+        const chatWindow = document.getElementById('chat-window');
+        const toggleIcon = document.getElementById('toggle-icon');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatTyping = document.getElementById('chat-typing');
+        const chatSubmitBtn = document.getElementById('chat-submit');
+
+        let isChatOpen = false;
+        let conversationHistory = []; // Pour garder le contexte
+
+        // Ouvrir/Fermer le chat
+        function toggleChat() {
+            isChatOpen = !isChatOpen;
+            if (isChatOpen) {
+                chatWindow.classList.remove('hidden');
+                chatWindow.classList.add('flex');
+                chatToggleBtn.classList.replace('bg-brand', 'bg-white');
+                chatToggleBtn.classList.replace('text-white', 'text-black');
+                chatToggleBtn.classList.add('border-2', 'border-black');
+                chatToggleBtn.innerHTML = `<i data-lucide="x" class="w-6 h-6"></i>`;
+            } else {
+                chatWindow.classList.add('hidden');
+                chatWindow.classList.remove('flex');
+                chatToggleBtn.classList.replace('bg-white', 'bg-brand');
+                chatToggleBtn.classList.replace('text-black', 'text-white');
+                chatToggleBtn.classList.remove('border-2', 'border-black');
+                chatToggleBtn.innerHTML = `<i data-lucide="message-circle" class="w-6 h-6"></i>`;
+            }
+            lucide.createIcons(); // Réinitialiser l'icône du bouton
+        }
+
+        chatToggleBtn.addEventListener('click', toggleChat);
+        closeChatBtn.addEventListener('click', toggleChat);
+
+        // Ajouter un message à l'interface
+        function appendMessage(role, text) {
+            const isUser = role === 'user';
+            
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex ' + (isUser ? 'justify-end' : 'justify-start');
+            
+            // Format du texte (gérer les retours à la ligne)
+            const formattedText = text.split('\n').map((line, i) => 
+                `<p class="${i !== 0 ? 'mt-1' : ''}">${line}</p>`
+            ).join('');
+
+            msgDiv.innerHTML = `
+                <div class="flex gap-2 max-w-[85%] ${isUser ? 'flex-row-reverse' : 'flex-row'}">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${isUser ? 'bg-brand text-white' : 'bg-black text-white'}">
+                        <i data-lucide="${isUser ? 'user' : 'bot'}" class="w-4 h-4"></i>
+                    </div>
+                    <div class="p-3 rounded-2xl text-sm ${isUser ? 'bg-brand text-white rounded-tr-none' : 'bg-white border border-gray-100 text-gray-800 shadow-sm rounded-tl-none'}">
+                        ${formattedText}
+                    </div>
+                </div>
+            `;
+            
+            chatMessages.appendChild(msgDiv);
+            lucide.createIcons(); // Pour charger l'icône user/bot du nouveau message
+            chatMessages.scrollTop = chatMessages.scrollHeight; // Auto-scroll
+        }
+
+        // Envoyer une question à l'API Gemini
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userText = chatInput.value.trim();
+            if (!userText) return;
+
+            // 1. Afficher le message utilisateur
+            appendMessage('user', userText);
+            conversationHistory.push({ role: 'user', parts: [{ text: userText }] });
+            
+            // 2. Nettoyer et verrouiller l'input
+            chatInput.value = '';
+            chatInput.disabled = true;
+            chatSubmitBtn.disabled = true;
+            chatSubmitBtn.classList.add('opacity-50');
+            
+            // 3. Afficher "L'IA réfléchit"
+            chatTyping.classList.remove('hidden');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const apiKey = ""; // La clé API est gérée automatiquement par l'environnement
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                
+                const systemPrompt = `Tu es l'assistant IA virtuel d'Elodie ADU, intégrée à son portfolio.
+                Ton rôle est de répondre aux questions des recruteurs concernant son profil.
+                Sois professionnelle, enthousiaste, et concise (1 à 3 phrases maximum par réponse). Utilise un ton "Girl Boss" mais poli.
+                
+                Voici les informations sur Elodie :
+                - Recherche : Alternance Assistante Marketing Digital (dès septembre 2026), rythme 1j école / 4j entreprise.
+                - Compétences : Wireframing, Maquettes web & mobile, Prototypage (Figma), Responsive design, SEO, Analyse des performances, Google Ads, WordPress.
+                - Expériences : 
+                    * RENTAL AUTO (2025/2026) : Chargée Web & Marketing Digital (WordPress, Figma, Google Ads).
+                    * SFR DISTRIBUTION (2024/2025) : Conseillère de vente.
+                    * DC TECHNOLOGY (2022/2024) : Assistante Marketing Digital (SEO, WordPress, CRM).
+                - Formations : ECITV (Bachelor Marketing Digital Audiovisuel 2025-2027), Euridis (BTS NDRC 2022-2024).
+                - Logiciels : Figma, WordPress, Antigravity, Google Ads, Canva.
+                - Soft skills: Sens du détail, Esprit d'analyse, Créativité, Curiosité digitale.
+                
+                Ne réponds qu'aux questions liées au domaine professionnel, à son CV et à sa recherche d'alternance. Si on te pose une question hors sujet, redirige poliment vers ses compétences.`;
+
+                const payload = {
+                    contents: conversationHistory,
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    }
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                
+                if (result.candidates && result.candidates[0]?.content?.parts[0]?.text) {
+                    const botResponse = result.candidates[0].content.parts[0].text;
+                    appendMessage('model', botResponse);
+                    conversationHistory.push({ role: 'model', parts: [{ text: botResponse }] });
+                } else {
+                    appendMessage('model', "Désolé, je rencontre un problème technique pour analyser la demande.");
+                }
+            } catch (error) {
+                console.error(error);
+                appendMessage('model', "Oups, une erreur de connexion est survenue. Veuillez réessayer plus tard.");
+            } finally {
+                // Cacher le loader et déverrouiller
+                chatTyping.classList.add('hidden');
+                chatInput.disabled = false;
+                chatSubmitBtn.disabled = false;
+                chatSubmitBtn.classList.remove('opacity-50');
+                chatInput.focus();
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>
